@@ -1,0 +1,6 @@
+HttpServletRequest chỉ tồn tại trong vòng đời của một request duy nhất. Khi người dùng bấm "Thêm vào giỏ",
+request đó kết thúc sau khi trả về redirect:/checkout.
+
+Lệnh redirect tạo ra một request mới hoàn toàn đến /checkout. Do đó, dữ liệu gắn vào request cũ (giỏ hàng) không còn tồn tại.
+
+---> ở trang /checkout, request.getAttribute("myCart") luôn trả về null, dẫn đến giỏ hàng trống.
